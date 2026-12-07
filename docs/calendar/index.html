@@ -15,26 +15,24 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <meta property="og:image" content="../assets/og-image.png">
     <meta name="twitter:image" content="../assets/og-image.png">
-    <meta name="theme-color" content="#0d2ea8">
+    <meta name="theme-color" content="#070c16">
+  <link rel="stylesheet" href="../assets/prism-renewal.css">
 </head>
-<body class="calendar-page">
-  <header class="global-header">
-    <a class="site-brand" href="../"><span class="brand-bars"><i></i><i></i></span><span>FC TOKYO<br>SUPPORTER TOOLS</span></a>
-    <nav class="header-nav"><a href="../ticket/">TICKET</a><a href="#schedule">SCHEDULE</a></nav>
-  </header>
+<body class="prism-subpage calendar-page">
+  <a class="prism-skip" href="#main">メインコンテンツへ</a><header class="global-header prism-header"><a class="site-brand" href="../"><span class="brand-bars" aria-hidden="true"><i></i><i></i></span><span>FC TOKYO<small>SUPPORTER TOOLS</small></span></a><nav class="header-nav" aria-label="メインナビ"><a href="../ticket/">TICKET</a><a href="../calendar/" aria-current="page">CALENDAR</a><a href="../matchdays/">MATCHDAYS</a><a href="../links/">LINKS</a><a href="https://x.com/hillslifexxx" target="_blank" rel="noopener noreferrer">X ↗</a></nav><details class="prism-mobile"><summary>MENU ＋</summary><nav aria-label="モバイルナビ"><a href="../">TOP</a><a href="../ticket/">TICKET</a><a href="../calendar/" aria-current="page">CALENDAR</a><a href="../matchdays/">MATCHDAYS</a><a href="../links/">LINKS</a><a href="https://x.com/hillslifexxx" target="_blank" rel="noopener noreferrer">X ↗</a></nav></details></header>
 
-  <main>
+  <main id="main"><noscript><p class="shell prism-noscript">日程データを表示するにはJavaScriptを有効にしてください。</p></noscript>
     <section class="calendar-hero shell">
       <div>
         <p class="kicker">FC TOKYO MATCH CALENDAR / UNOFFICIAL</p>
-        <h1>試合日程を、<br><span>いつものカレンダーへ。</span></h1>
+        <h1 class="prism-display"><span>MAKE</span><span>TIME.</span></h1><h2 class="prism-jp">試合日程を、いつものカレンダーへ。</h2>
         <p>トップチームとFC東京U-21の日程を登録できます。日時未定の試合は候補期間で表示し、確定後は同じ予定が正式日時へ更新されます。</p>
       </div>
-      <div class="update-panel calendar-update-panel">
+      <div class="prism-hero-aside"><svg class="hero-art calendar-art" viewBox="0 0 320 170" aria-hidden="true"><g fill="#00086e" stroke="#566aff" stroke-width="1.2"><rect x="60" y="18" width="200" height="140"/><path d="M60 45H260M100 7V29M220 7V29" fill="none" stroke-width="4"/></g><text x="76" y="37" font-family="monospace" font-size="11" fill="#f4f8ff">MATCH SCHEDULE</text><rect x="76" y="57" width="17" height="17" fill="#141c50"/><rect x="100" y="57" width="17" height="17" fill="#141c50"/><rect x="124" y="57" width="17" height="17" fill="#566aff"/><rect x="148" y="57" width="17" height="17" fill="#141c50"/><rect x="172" y="57" width="17" height="17" fill="#141c50"/><rect x="196" y="57" width="17" height="17" fill="#fe0000"/><rect x="220" y="57" width="17" height="17" fill="#141c50"/><rect x="76" y="80" width="17" height="17" fill="#141c50"/><rect x="100" y="80" width="17" height="17" fill="#141c50"/><rect x="124" y="80" width="17" height="17" fill="#141c50"/><rect x="148" y="80" width="17" height="17" fill="#141c50"/><rect x="172" y="80" width="17" height="17" fill="#141c50"/><rect x="196" y="80" width="17" height="17" fill="#566aff"/><rect x="220" y="80" width="17" height="17" fill="#141c50"/><rect x="76" y="103" width="17" height="17" fill="#141c50"/><rect x="100" y="103" width="17" height="17" fill="#141c50"/><rect x="124" y="103" width="17" height="17" fill="#141c50"/><rect x="148" y="103" width="17" height="17" fill="#141c50"/><rect x="172" y="103" width="17" height="17" fill="#141c50"/><rect x="196" y="103" width="17" height="17" fill="#fe0000"/><rect x="220" y="103" width="17" height="17" fill="#141c50"/><rect x="76" y="126" width="17" height="17" fill="#141c50"/><rect x="100" y="126" width="17" height="17" fill="#141c50"/><rect x="124" y="126" width="17" height="17" fill="#141c50"/><rect x="148" y="126" width="17" height="17" fill="#141c50"/><rect x="172" y="126" width="17" height="17" fill="#566aff"/><rect x="196" y="126" width="17" height="17" fill="#141c50"/><rect x="220" y="126" width="17" height="17" fill="#141c50"/></svg><div class="update-panel calendar-update-panel">
         <span>LAST UPDATED</span>
         <strong id="calendar-last-updated">読み込み中</strong>
         <small id="calendar-data-status">DATA LOADING</small>
-      </div>
+      </div></div>
     </section>
 
     <section class="calendar-subscriptions shell">
@@ -83,7 +81,7 @@
     </section>
   </main>
 
-  <footer class="ticket-footer shell"><a href="../">← ツール一覧へ</a><span>UNOFFICIAL FC TOKYO SUPPORTER TOOL</span></footer>
+  <footer class="prism-footer shell"><a href="../">← FC TOKYO SUPPORTER TOOLS</a><span>BLUE. RED. EVERY DAY. / UNOFFICIAL</span></footer>
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="app.js" defer></script>
 </body>
