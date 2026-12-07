@@ -889,9 +889,49 @@ def enrich_emperor_cup_calendar(
         },
     ]
 
-    by_id = {norm(str(row.get("match_id") or "")): row for row in rows}
+    # Existing master rows and generated placeholders can have different IDs.
+    # Prefer the master ID (calendar identity), and never overwrite a confirmed
+    # fixture with a tentative placeholder. Scope matching to this cup/round/date.
+    legacy_ids = {
+        "準々決勝": "TOP-2026-EMPEROR-QF",
+        "準決勝": "TOP-2026-EMPEROR-SF",
+        "決勝": "TOP-2027-EMPEROR-FINAL",
+    }
     for item in progression:
-        row = by_id.get(item["match_id"])
+        def is_same_round(row):
+            if norm(str(row.get("team") or "")).upper() != "TOP":
+                return False
+            if "天皇杯" not in norm(str(row.get("competition") or "")):
+                return False
+            if norm(str(row.get("round") or "")) != item["round"]:
+                return False
+            row_id = norm(str(row.get("match_id") or ""))
+            dates = {norm(str(row.get(k) or "")) for k in
+                     ("confirmed_date", "candidate_start", "candidate_end")}
+            return row_id in {legacy_ids[item["round"]], item["match_id"]} or item["date"] in dates
+
+        matches = [row for row in rows if is_same_round(row)]
+        if matches:
+            master = [row for row in matches if row.get("match_id") != item["match_id"]]
+            keeper = next((row for row in master if row.get("match_id") == legacy_ids[item["round"]]), None)
+            if keeper is None:
+                keeper = (master or matches)[0]
+            # Preserve an explicit cancellation/disable, otherwise prefer a
+            # confirmed or more complete record when duplicates exist.
+            disabled = norm(str(keeper.get("enabled") or "")).lower() in {"false", "0", "no", "off", "無効"}
+            if not disabled and keeper.get("status") != "中止":
+                best = max([keeper] + matches, key=lambda row: (
+                    row.get("status") == "中止",
+                    row.get("status") == "確定" and bool(row.get("confirmed_date")),
+                    bool(row.get("kickoff")),
+                    norm(str(row.get("opponent") or "")) not in {"", "未定", "対戦相手未定"},
+                ))
+                if best is not keeper:
+                    stable_id = keeper.get("match_id")
+                    keeper.update(best)
+                    keeper["match_id"] = stable_id
+            rows = [row for row in rows if row is keeper or not is_same_round(row)]
+            continue
         values = {
             "match_id": item["match_id"],
             "team": "TOP",
@@ -913,11 +953,7 @@ def enrich_emperor_cup_calendar(
             "enabled": "TRUE",
             "source": "FC東京公式",
         }
-        if row is None:
-            rows.append(values)
-            by_id[item["match_id"]] = rows[-1]
-        else:
-            row.update(values)
+        rows.append(values)
 
     return rows
 
