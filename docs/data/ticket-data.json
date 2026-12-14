@@ -687,10 +687,10 @@
       "match_url": "https://www.fctokyo.co.jp/match/schedule/",
       "socio_at": "",
       "membership_at": "",
-      "general_at": "2027-04-24T12:00:00+09:00",
+      "general_at": "",
       "ticket_source_url": "https://www.sanga-fc.jp/ticket/schedule",
       "ticket_source_name": "対戦クラブ公式チケット",
-      "ticket_note": "対戦相手FC東京の試合ブロックから一般発売日時を取得",
+      "ticket_note": "一般発売日時は未発表または抽出できませんでした",
       "last_checked": "2026-12-14T18:56:50.827396+09:00"
     },
     {
@@ -940,10 +940,10 @@
       "match_url": "https://www.fctokyo.co.jp/match/schedule/",
       "socio_at": "",
       "membership_at": "",
-      "general_at": "2027-09-10T12:00:00+09:00",
+      "general_at": "",
       "ticket_source_url": "https://www.zelvia.co.jp/stadium-ticket/schedule/",
       "ticket_source_name": "対戦クラブ公式チケット",
-      "ticket_note": "対戦相手FC東京の試合ブロックから一般発売日時を取得",
+      "ticket_note": "一般発売日時は未発表または抽出できませんでした",
       "last_checked": "2026-12-14T18:56:50.827396+09:00"
     },
     {
