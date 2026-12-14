@@ -775,6 +775,72 @@ def merge_official_top_matches(
 
 
 
+def merge_confirmed_league_schedule(
+    records: list[dict[str, Any]],
+    official_matches: list[dict[str, Any]],
+    ticket_url: str = "/ticket/",
+) -> tuple[list[dict[str, Any]], int]:
+    """Apply confirmed J1 fixtures only; preserve master IDs and other competitions."""
+    def league_key(row, official=False):
+        comp = norm(str(row.get("competition_group" if official else "competition") or ""))
+        if comp != "J1リーグ":
+            return None
+        rnd = norm(str(row.get("round_name" if official else "round") or ""))
+        if not re.fullmatch(r"第\d+節", rnd):
+            return None
+        opponent = norm(str(row.get("opponent") or ""))
+        side = norm(str(row.get("side" if official else "home_away") or "")).upper()
+        if not opponent or side not in {"HOME", "AWAY"}:
+            return None
+        return rnd, opponent, side
+
+    published = {}
+    ambiguous = set()
+    for match in official_matches:
+        key = league_key(match, True)
+        day, clock = _iso_date_from_datetime(str(match.get("kickoff") or ""))
+        if not key or not day or not clock:
+            continue
+        if key in published:
+            ambiguous.add(key)
+        published[key] = match
+    for key in ambiguous:
+        published.pop(key, None)
+
+    rows = [dict(row) for row in records]
+    updated = 0
+    for row in rows:
+        if norm(str(row.get("team") or "")).upper() != "TOP":
+            continue
+        if row.get("status") == "中止" or str(row.get("enabled", "")).lower() in {"false", "0", "no", "off", "無効"}:
+            continue
+        match = published.get(league_key(row))
+        if not match:
+            continue
+        # Update only fixture details. All existing IDs, links and manual notes
+        # are retained, apart from obsolete fixed-template announcement notes.
+        day, clock = _iso_date_from_datetime(str(match["kickoff"]))
+        venue = norm(str(match.get("stadium") or ""))
+        row.update(status="確定", candidate_start="", candidate_end="",
+                   candidate_dates="", confirmed_date=day, kickoff=clock)
+        if venue and venue not in {"未定", "or"}:
+            row["venue"] = venue
+        if norm(str(row.get("note") or "")) in {
+            "開催日・キックオフ時刻などの詳細は12月上旬発表予定。",
+            "キックオフ時刻未定。詳細は12月上旬発表予定。",
+        }:
+            row["note"] = ""
+        updated += 1
+
+    # The bundled fallback currently contains only U21. If there are no
+    # master league rows, populate confirmed J1 fixtures from the same CSV.
+    if not any(norm(str(r.get("team") or "")).upper() == "TOP" and league_key(r) for r in rows):
+        for match in published.values():
+            rows.append(official_match_to_calendar_record(match, ticket_url))
+            updated += 1
+    return rows, updated
+
+
 def load_official_top_matches() -> list[dict[str, Any]]:
     """Load TOP schedule through the project's existing scraper.py."""
     try:
@@ -998,12 +1064,17 @@ def main() -> None:
     top_source = ""
     top_error = ""
     try:
-        official_top = load_official_top_matches()
-        if official_top:
-            records = merge_official_top_matches(records, official_top, ticket_url)
-            top_source = "FC東京公式"
+        # updater.py runs before this builder in the public-data workflow.
+        # Reuse its official J1 schedule instead of importing scraper from
+        # the tools/ script directory and downloading the schedule again.
+        official_top = read_csv_file(ROOT / "data" / "matches.csv")
+        records, updated = merge_confirmed_league_schedule(records, official_top, ticket_url)
+        if updated:
+            top_source = "FC東京公式（チケット日程CSV共用）"
+        else:
+            top_error = "J1確定日程の一致なし。マスターを維持"
     except Exception as exc:
-        top_error = f"TOP公式取得失敗: {exc}"
+        top_error = f"TOP公式日程CSV取得失敗: {exc}"
 
     # U-21 is intentionally CSV-driven.
     # The remote master/API may still contain older tentative U-21 rows, so
