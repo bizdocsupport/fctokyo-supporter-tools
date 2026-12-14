@@ -139,6 +139,30 @@ class ParserTests(unittest.TestCase):
         self.assertIsNone(extract_away_general_sale(html, match))
 
 
+    def test_kyoto_unpublished_does_not_borrow_other_round(self):
+        match = {"home": "京都サンガF.C.", "round_name": "第24節", "sort_date": "2027-03-05T19:00:00+09:00", "kickoff": "2027-03-05T19:00:00+09:00"}
+        html = """<div>第23節 2.27(土) 14:00 浦和レッズ</div><div>一般販売 1月30日(土) 12:00</div>
+        <div>第24節</div><div>3.5 (金) 19:00</div><div>FC東京</div><div>販売日未定</div>
+        <div>第31節 4.30(金) 19:00 柏レイソル</div><div>一般販売 4月24日(土) 12:00</div>"""
+        self.assertIsNone(extract_away_general_sale(html, match))
+        html = html.replace("販売日未定", "一般販売 販売中 2月5日(金) 12:00〜")
+        self.assertEqual(extract_away_general_sale(html, match), "2027-02-05T12:00:00+09:00")
+
+    def test_machida_unpublished_does_not_borrow_cup_sale(self):
+        match = {"home": "FC町田ゼルビア", "round_name": "第35節", "sort_date": "2027-05-15T14:00:00+09:00", "kickoff": "2027-05-15T14:00:00+09:00"}
+        html = """<div>〖第35節〗05月15日（土）14:00〜</div><img alt="FC東京"><div>一般販売 未定</div>
+        <div>4回戦 9月20日 京都</div><div>一般販売 9月10日(金)12:00〜</div>"""
+        self.assertIsNone(extract_away_general_sale(html, match))
+        html = html.replace("一般販売 未定", "一般販売 4月16日(金)12:00〜")
+        self.assertEqual(extract_away_general_sale(html, match), "2027-04-16T12:00:00+09:00")
+
+    def test_away_sale_after_kickoff_is_rejected(self):
+        match = {"home": "ヴィッセル神戸", "sort_date": "2027-03-05T19:00:00+09:00", "kickoff": "2027-03-05T19:00:00+09:00"}
+        html = '<div>3/5 FC東京 一般販売 4/24 12:00</div>'
+        self.assertIsNone(extract_away_general_sale(html, match))
+        html = '<table><tr><th>試合日</th><th>対戦</th><th>一般販売</th></tr><tr><td>3/5</td><td>FC東京</td><td>4/24 12:00</td></tr></table>'
+        self.assertIsNone(extract_away_general_sale(html, match))
+
     def test_verdy_away_verified_fallback(self):
         match = {
             "competition_group": "Ｊ１リーグ",
