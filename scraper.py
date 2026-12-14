@@ -933,11 +933,56 @@ def _extract_structured_table_general(soup: BeautifulSoup, match: dict) -> Optio
     return None
 
 
+def _valid_away_sale(value: Optional[str], match: dict) -> Optional[str]:
+    if not value:
+        return None
+    try:
+        sale = datetime.fromisoformat(value)
+        match_dt = datetime.fromisoformat(match["sort_date"])
+        # Same-day sales are possible when kickoff is still unknown.
+        if not match.get("kickoff") and match_dt.hour == match_dt.minute == 0:
+            return value if sale.date() <= match_dt.date() else None
+        return value if sale < match_dt else None
+    except (ValueError, TypeError, KeyError):
+        return None
+
+
+def _extract_round_block_general(lines: list[str], match: dict) -> Optional[str]:
+    """Kyoto/Machida: never borrow a sale date from an adjacent fixture card."""
+    round_pattern = re.compile(r"第\s*\d+\s*節|(?:第\s*)?\d+\s*回戦|準々決勝|準決勝|決勝")
+    starts = [i for i, line in enumerate(lines) if round_pattern.search(line)]
+    markers = [re.sub(r"\s+", "", marker) for marker in _match_date_markers(match)]
+    target_round = re.sub(r"\s+", "", norm(match.get("round_name") or ""))
+    for start, end in zip(starts, starts[1:] + [len(lines)]):
+        block = norm(" ".join(lines[start:end]))
+        header = re.split(r"受付・販売種別|FC先行販売|シーズンパス先行|一般(?:販売|発売)", block, maxsplit=1)[0]
+        if target_round and target_round not in re.sub(r"\s+", "", lines[start]):
+            continue
+        if not any(alias in header for alias in aliases_for("FC東京")):
+            continue
+        compact_header = re.sub(r"\s+", "", header)
+        if not any(re.search(r"(?<!\d)" + re.escape(marker) + r"(?!\d)", compact_header) for marker in markers):
+            continue
+        found = re.search(
+            r"一般(?:販売|発売)(?:開始)?\s*[:：]?\s*(?:(?:販売中|受付中|販売予定|発売予定)\s*)?"
+            r"(\d{1,2})\s*(?:/|\.|月)\s*(\d{1,2})(?:日)?(?:\s*\([^)]+\))?\s*(\d{1,2})\s*[:時]\s*(\d{2})",
+            block,
+        )
+        if found:
+            return _valid_away_sale(_iso_sale(match, *map(int, found.groups())), match)
+        return None
+    return None
+
+
 def extract_away_general_sale(html: str, match: dict) -> Optional[str]:
     soup, lines = lines_from_html(html)
+    # Both clubs publish one card per fixture. Broad neighboring windows
+    # incorrectly pick up other games when the target's sale is unpublished.
+    if match.get("home") in ("京都サンガF.C.", "FC町田ゼルビア"):
+        return _extract_round_block_general(lines, match)
     structured = _extract_structured_table_general(soup, match)
     if structured:
-        return structured
+        return _valid_away_sale(structured, match)
     full_text = norm(" ".join(lines))
     fc_aliases = [norm(x) for x in aliases_for("FC東京")]
     markers = _match_date_markers(match)
@@ -957,7 +1002,7 @@ def extract_away_general_sale(html: str, match: dict) -> Optional[str]:
     for _, window in sorted(windows, reverse=True):
         value = _extract_general_from_scope(window, full_text, match)
         if value:
-            return value
+            return _valid_away_sale(value, match)
     return None
 
 
