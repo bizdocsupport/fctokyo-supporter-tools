@@ -123,7 +123,7 @@
       "official_url": "https://www.fctokyo.co.jp/match/schedule/",
       "ticket_url": "https://fctokyo.xyz/ticket/",
       "note": "",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2026-08-26"
     },
     {
@@ -312,7 +312,7 @@
       "official_url": "https://www.fctokyo.co.jp/match/schedule/",
       "ticket_url": "/ticket/",
       "note": "",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2026-09-29"
     },
     {
@@ -354,7 +354,7 @@
       "official_url": "https://www.fctokyo.co.jp/match/schedule/",
       "ticket_url": "/ticket/",
       "note": "",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2026-10-07"
     },
     {
@@ -396,7 +396,7 @@
       "official_url": "https://www.fctokyo.co.jp/match/schedule/",
       "ticket_url": "/ticket/",
       "note": "",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2026-10-14"
     },
     {
@@ -711,7 +711,7 @@
       "official_url": "https://www.fctokyo.co.jp/news/details/342651/",
       "ticket_url": "/ticket/",
       "note": "チケット販売：11/14(土)13:00〜（予定）",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2026-12-09"
     },
     {
@@ -795,7 +795,7 @@
       "official_url": "https://www.fctokyo.co.jp/news/details/342651/",
       "ticket_url": "/ticket/",
       "note": "ラウンド16勝利時のみ開催。キックオフ時刻・対戦相手・会場未定。",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2026-12-23"
     },
     {
@@ -816,7 +816,7 @@
       "official_url": "https://www.fctokyo.co.jp/news/details/342651/",
       "ticket_url": "/ticket/",
       "note": "準々決勝勝利時のみ開催。キックオフ時刻・対戦相手・会場未定。",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2026-12-27"
     },
     {
@@ -837,7 +837,7 @@
       "official_url": "https://www.fctokyo.co.jp/news/details/342651/",
       "ticket_url": "/ticket/",
       "note": "準決勝勝利時のみ開催。キックオフ時刻・対戦相手未定。",
-      "enabled": "True",
+      "enabled": "1",
       "display_start": "2027-01-01"
     },
     {
@@ -1388,9 +1388,9 @@
     }
   ],
   "metadata": {
-    "built_at": "2026-12-14T09:56:53.044971+00:00",
+    "built_at": "2026-12-15T07:32:02.218532+00:00",
     "source": "Googleスプレッドシート",
-    "source_updated_at": "2026/12/14 18:56",
+    "source_updated_at": "2026/12/15 16:32",
     "error": "",
     "top_source": "FC東京公式（チケット日程CSV共用）",
     "top_error": "",
