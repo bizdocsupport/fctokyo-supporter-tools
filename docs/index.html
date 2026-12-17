@@ -3696,7 +3696,7 @@ html.no-js #prism-stage-host{opacity:.16} html.no-js .hud-controls{display:none}
       });
     })();
   </script>
-<!-- FC TOKYO / STADIUM OPENING v1.0 : independent from PRISM engine -->
+<!-- FC TOKYO / STADIUM OPENING v1.1 : independent from PRISM engine -->
 <style id="tokyo-opening-style">
 #tokyo-opening{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#03050b;color:#fff;isolation:isolate;z-index:2147483000;font-family:Inter,'Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif;opacity:1;transition:opacity .48s ease;box-sizing:border-box}
 #tokyo-opening:not([open]){display:none}#tokyo-opening::backdrop{background:transparent}#tokyo-opening.is-exiting{opacity:0;pointer-events:none}
@@ -3709,8 +3709,8 @@ html.tokyo-opening-active,html.tokyo-opening-active body{overflow:hidden;overscr
 #tokyo-opening canvas{z-index:2}#tokyo-opening .to-header{position:absolute;z-index:4;top:max(20px,env(safe-area-inset-top));left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 #tokyo-opening .to-brand{display:grid;gap:5px;text-shadow:0 1px 12px #000;color:#fff;font:700 clamp(10px,1.2vw,12px)/1.2 ui-monospace,monospace;letter-spacing:.13em}
 #tokyo-opening .to-brand small{font:400 9px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:#dce3f2}
-#tokyo-opening .to-skip{font:700 11px/1.1 ui-monospace,monospace;letter-spacing:.1em;color:#fff;background:#080c16d9;border:1px solid #ffffff70;min-height:44px;padding:12px 18px;border-radius:2px;white-space:nowrap;cursor:pointer}
-#tokyo-opening .to-skip:hover{background:#142446}#tokyo-opening .to-skip:focus-visible,#tokyo-replay-intro:focus-visible{outline:2px solid white;outline-offset:4px}
+#tokyo-opening :is(.to-skip,.to-sound){font:700 11px/1.1 ui-monospace,monospace;letter-spacing:.1em;color:#fff;background:#080c16d9;border:1px solid #ffffff70;min-height:44px;padding:12px 18px;border-radius:2px;white-space:nowrap;cursor:pointer}
+#tokyo-opening :is(.to-skip,.to-sound):hover{background:#142446}#tokyo-opening :is(.to-skip,.to-sound):focus-visible,#tokyo-replay-intro:focus-visible{outline:2px solid white;outline-offset:4px}
 #tokyo-opening .to-message{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12vh 16px 8vh;gap:clamp(7px,1.4vw,18px);pointer-events:none;opacity:var(--msg,0);transform:translateY(var(--msg-y,12px));text-shadow:0 2px 26px #000,0 2px 9px #000}
 #tokyo-opening .to-kicker{font:700 clamp(10px,1.25vw,15px)/1.3 ui-monospace,monospace;letter-spacing:.26em;color:#fff}
 #tokyo-opening .to-title{margin:0;color:#fff;font-weight:950;font-size:clamp(64px,15vw,216px);line-height:.78;letter-spacing:-.075em;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;transform:skew(-5deg)}
@@ -3721,10 +3721,17 @@ html.tokyo-opening-active,html.tokyo-opening-active body{overflow:hidden;overscr
 #tokyo-replay-intro{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:5px 0;cursor:pointer;text-align:left}
 @media(max-width:600px){#tokyo-opening .to-photo{background-position:center 56%}#tokyo-opening .to-show{background-position:52% 56%}#tokyo-opening .to-header{top:max(18px,env(safe-area-inset-top));gap:8px}#tokyo-opening .to-skip{padding:12px 13px}#tokyo-opening .to-message{padding-top:6vh;gap:12px}#tokyo-opening .to-title{font-size:clamp(62px,20vw,110px)}#tokyo-opening .to-kicker{font-size:10px;letter-spacing:.16em}}
 @media(prefers-reduced-motion:reduce){#tokyo-opening{transition:none}#tokyo-opening .to-photo,#tokyo-opening .to-show,#tokyo-opening .to-message{transform:none}}
+#tokyo-opening .to-film{position:absolute;inset:0;width:100%;height:100%;background:#03050b;object-fit:cover;pointer-events:none;opacity:0;z-index:3}
+#tokyo-opening .to-film.is-playing{opacity:1}
+#tokyo-opening .to-sound{margin-left:auto}
+@media(max-width:480px){
+ #tokyo-opening .to-brand small{display:none}
+ #tokyo-opening .to-header :is(.to-skip,.to-sound){padding:10px 8px;font-size:10px;letter-spacing:.04em}
+}
 </style>
 <dialog id="tokyo-opening" aria-label="FC東京スタジアム オープニング">
   <div class="to-photo" aria-hidden="true"></div><div class="to-show" aria-hidden="true"></div><div class="to-wash" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="to-shade" aria-hidden="true"></div>
-  <div class="to-header"><div class="to-brand">FC TOKYO <small>SUPPORTER TOOLS / UNOFFICIAL</small></div><button type="button" class="to-skip" autofocus>SKIP INTRO <span aria-hidden="true">↗</span></button></div>
+  <div class="to-header"><div class="to-brand">FC TOKYO <small>SUPPORTER TOOLS / UNOFFICIAL</small></div><button type="button" class="to-sound" aria-label="オープニングの音声" aria-pressed="false" hidden>SOUND OFF</button><button type="button" class="to-skip" autofocus>SKIP INTRO <span aria-hidden="true">↗</span></button></div>
   <div class="to-message"><div class="to-kicker">BLUE. RED. EVERY DAY.</div><p class="to-title">TOKYO<i>.</i></p><p class="to-jp">さあ、青赤の時間へ。</p><div class="to-tag">BEYOND 90 MIN.</div></div>
   <div class="to-foot" aria-hidden="true"><div class="to-status"><span class="to-phase">01 / THE STADIUM</span><span class="to-percent">00%</span></div><div class="to-track"><span></span></div></div>
 </dialog>
@@ -3744,11 +3751,176 @@ html.tokyo-opening-active,html.tokyo-opening-active body{overflow:hidden;overscr
   // Stadium lights sweep up gently from the left and right, without strobing.
   const beam=smooth(.45,1.4,t)*(1-smooth(2.5,3.5,t));if(beam>.01){for(let i=0;i<6;i++){const side=i<3?-1:1,j=i%3,bx=(side<0?.12+j*.095:.88-j*.095)*w,by=h*.22,tx=w*(.5+side*.16*Math.sin(t*.9+j*.6)),ty=h*.85;const g=ctx.createLinearGradient(bx,by,tx,ty);g.addColorStop(0,`rgba(${side<0?'91,124,255':'255,91,105'},${.19*beam})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bx-3,by);ctx.lineTo(bx+3,by);ctx.lineTo(tx+w*.065,ty);ctx.lineTo(tx-w*.065,ty);ctx.closePath();ctx.fill()}}
   ctx.restore();}
- function frame(now){if(!active)return;try{let ms=Math.min(duration,Math.max(0,now-start)),t=ms/1000;d.style.setProperty('--brightness',String(mix(.06,.90,smooth(.30,1.55,t))));d.style.setProperty('--zoom',String(mix(1.085,1.015,smooth(0,5.7,t))));d.style.setProperty('--show',String(.95*smooth(2.40,3.24,t)*(1-smooth(5.2,6.2,t))));d.style.setProperty('--showzoom',String(mix(1.045,1.005,smooth(2.4,6.2,t))));d.style.setProperty('--wash',String(.85*smooth(.8,1.7,t)*(1-.5*smooth(5.2,6.4,t))));const msg=smooth(3.5,4.35,t);d.style.setProperty('--msg',String(msg));d.style.setProperty('--msg-y',`${12*(1-msg)}px`);d.style.setProperty('--p',String(ms/duration));let step=t<1.45?0:t<2.7?1:t<3.9?2:3;if(step!==previous){phase.textContent=['01 / THE STADIUM','02 / LIGHTS ON','03 / BLUE & RED','04 / KICK OFF'][step];previous=step}percent.textContent=String(Math.floor(ms/duration*100)).padStart(2,'0')+'%';draw(t);if(ms>=duration){finish();return}raf=requestAnimationFrame(frame)}catch(_){finish(true)}}
- function cleanup(){clearTimeout(exitTimer);try{if(d.open)d.close()}finally{root.classList.remove('tokyo-opening-active');d.classList.remove('is-exiting');ctx?.clearRect(0,0,w,h);if(lastFocus instanceof HTMLElement&&lastFocus.isConnected&&lastFocus!==document.body){try{lastFocus.focus({preventScroll:true})}catch(_){}}else{try{document.getElementById('btn-home')?.focus({preventScroll:true})}catch(_){}}lastFocus=null}}
- function finish(immediate=false){if(!active&&!d.open)return;active=false;cancelAnimationFrame(raf);clearTimeout(watchdog);if(immediate||reduced.matches){cleanup();return}d.classList.add('is-exiting');exitTimer=setTimeout(cleanup,510)}
- function play(manual=false){if(active||d.open||reduced.matches||(!manual&&(seen()||location.hash||scrollY>10)))return false;try{lastFocus=document.activeElement;d.classList.remove('is-exiting');d.style.setProperty('--msg','0');d.style.setProperty('--show','0');d.style.setProperty('--brightness','.06');d.style.setProperty('--wash','0');d.style.setProperty('--p','0');d.style.setProperty('--msg-y','12px');phase.textContent='01 / THE STADIUM';percent.textContent='00%';previous=-1;d.showModal();root.classList.add('tokyo-opening-active');active=true;mark();size();setup();start=performance.now();watchdog=setTimeout(()=>finish(true),duration+1300);raf=requestAnimationFrame(frame);return true}catch(_){finish(true);root.classList.remove('tokyo-opening-active');return false}}
- skip.addEventListener('click',()=>finish());d.addEventListener('cancel',e=>{e.preventDefault();finish()});window.addEventListener('resize',()=>{if(active){size();setup()}},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)finish(true)});window.addEventListener('pagehide',()=>finish(true));reduced.addEventListener?.('change',e=>{if(e.matches)finish(true);const b=document.getElementById('tokyo-replay-intro');if(b)b.hidden=e.matches});
+ const sound=d.querySelector('.to-sound');
+ let movie=null, onFilm=false, loadTimer=0;
+
+ function releaseMovie(){
+   clearTimeout(loadTimer);
+   onFilm=false;
+   sound.hidden=true;
+   const el=movie;
+   movie=null;
+   if(!el)return;
+   el.pause();
+   el.removeAttribute('src');
+   el.load();
+   el.remove();
+ }
+
+ function fitMovie(el){
+   // Keep TOKYO and its final dot inside the frame on narrow or square screens.
+   const aspect=w/h;
+   el.style.objectFit=(aspect<.43||(aspect>=1&&aspect<1.04)||aspect>3.1)?'contain':'cover';
+ }
+
+ function tryMovie(){
+   if(navigator.connection?.saveData)return;
+   const el=document.createElement('video');
+   if(!el.canPlayType('video/mp4'))return;
+   movie=el;
+   fitMovie(el);
+   el.muted=true;
+   el.defaultMuted=true;
+   el.playsInline=true;
+   el.setAttribute('aria-hidden','true');
+   el.className='to-film';
+   const portrait=w<h;
+   // The canvas intro runs immediately. Let it continue if startup is slow.
+   const fallback=()=>{if(movie===el)releaseMovie()};
+   loadTimer=setTimeout(fallback,900);
+   el.addEventListener('error',fallback);
+   el.addEventListener('playing',()=>{
+     if(!active||movie!==el)return;
+     clearTimeout(loadTimer);
+     onFilm=true;
+     el.classList.add('is-playing');
+     sound.hidden=false;
+     sound.textContent='SOUND OFF';
+     sound.setAttribute('aria-pressed','false');
+   },{once:true});
+   el.addEventListener('ended',()=>{if(movie===el&&active)finish()});
+   el.addEventListener('pause',()=>{if(!el.ended&&active)fallback()});
+   el.addEventListener('waiting',()=>{
+     if(active&&onFilm&&movie===el){clearTimeout(loadTimer);loadTimer=setTimeout(fallback,550)}
+   });
+   el.addEventListener('playing',()=>{if(movie===el)clearTimeout(loadTimer)});
+   d.append(el);
+   el.src=portrait?'./assets/tokyo-opening-9x16.mp4':'./assets/tokyo-opening-16x9.mp4';
+   el.play().catch(fallback);
+ }
+
+ sound.addEventListener('click',()=>{
+   if(!active||!movie||!onFilm)return;
+   movie.muted=!movie.muted;
+   sound.textContent=movie.muted?'SOUND OFF':'SOUND ON';
+   sound.setAttribute('aria-pressed',String(!movie.muted));
+ });
+
+ function frame(now){
+   if(!active)return;
+   try{
+     // Overlap the last half-second of the film with the dialog's exit.
+     const limit=onFilm?7000:duration;
+     const ms=Math.min(limit,Math.max(0,onFilm?movie.currentTime*1000:now-start));
+     const t=ms/1000;
+     if(!onFilm){
+       d.style.setProperty('--brightness',String(mix(.06,.90,smooth(.30,1.55,t))));
+       d.style.setProperty('--zoom',String(mix(1.085,1.015,smooth(0,5.7,t))));
+       d.style.setProperty('--show',String(.95*smooth(2.40,3.24,t)*(1-smooth(5.2,6.2,t))));
+       d.style.setProperty('--showzoom',String(mix(1.045,1.005,smooth(2.4,6.2,t))));
+       d.style.setProperty('--wash',String(.85*smooth(.8,1.7,t)*(1-.5*smooth(5.2,6.4,t))));
+       const msg=smooth(3.5,4.35,t);
+       d.style.setProperty('--msg',String(msg));
+       d.style.setProperty('--msg-y',`${12*(1-msg)}px`);
+       draw(t);
+     }
+     d.style.setProperty('--p',String(ms/limit));
+     const step=t<1.45?0:t<2.7?1:t<3.9?2:3;
+     if(step!==previous){
+       phase.textContent=['01 / THE STADIUM','02 / LIGHTS ON','03 / BLUE & RED','04 / KICK OFF'][step];
+       previous=step;
+     }
+     percent.textContent=String(Math.floor(ms/limit*100)).padStart(2,'0')+'%';
+     if(ms>=limit){finish(false,onFilm);return}
+     raf=requestAnimationFrame(frame);
+   }catch(_){finish(true)}
+ }
+ function cleanup(){
+   clearTimeout(exitTimer);
+   releaseMovie();
+   try{if(d.open)d.close()}finally{
+     root.classList.remove('tokyo-opening-active');
+     d.classList.remove('is-exiting');
+     ctx?.clearRect(0,0,w,h);
+     if(lastFocus instanceof HTMLElement&&lastFocus.isConnected&&lastFocus!==document.body){
+       try{lastFocus.focus({preventScroll:true})}catch(_){}
+     }else{
+       try{document.getElementById('btn-home')?.focus({preventScroll:true})}catch(_){}
+     }
+     lastFocus=null;
+   }
+ }
+ function finish(immediate=false,playTail=false){
+   if(!active&&!d.open)return;
+   active=false;
+   if(movie&&!playTail)movie.pause();
+   clearTimeout(loadTimer);
+   cancelAnimationFrame(raf);
+   clearTimeout(watchdog);
+   if(immediate||reduced.matches){cleanup();return}
+   d.classList.add('is-exiting');
+   clearTimeout(exitTimer);
+   exitTimer=setTimeout(cleanup,510);
+ }
+ function play(manual=false){
+   if(active||d.open||reduced.matches||(!manual&&(seen()||location.hash||scrollY>10)))return false;
+   try{
+     lastFocus=document.activeElement;
+     d.classList.remove('is-exiting');
+     d.style.setProperty('--msg','0');
+     d.style.setProperty('--show','0');
+     d.style.setProperty('--brightness','.06');
+     d.style.setProperty('--wash','0');
+     d.style.setProperty('--p','0');
+     d.style.setProperty('--msg-y','12px');
+     phase.textContent='01 / THE STADIUM';
+     percent.textContent='00%';
+     previous=-1;
+     d.showModal();
+     root.classList.add('tokyo-opening-active');
+     active=true;
+     mark();
+     size();
+     setup();
+     start=performance.now();
+     watchdog=setTimeout(()=>finish(true),duration+1900);
+     raf=requestAnimationFrame(frame);
+     try{tryMovie()}catch(_){releaseMovie()}
+     return true;
+   }catch(_){
+     finish(true);
+     root.classList.remove('tokyo-opening-active');
+     return false;
+   }
+ }
+ skip.addEventListener('click',()=>finish());
+ d.addEventListener('cancel',e=>{e.preventDefault();finish()});
+ window.addEventListener('resize',()=>{
+   if(!active)return;
+   size();
+   setup();
+   if(movie){
+     if((w<h)!==movie.src.endsWith('9x16.mp4'))releaseMovie();
+     else fitMovie(movie);
+   }
+ },{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)finish(true)});
+ window.addEventListener('pagehide',()=>finish(true));
+ reduced.addEventListener?.('change',e=>{
+   if(e.matches)finish(true);
+   const b=document.getElementById('tokyo-replay-intro');
+   if(b)b.hidden=e.matches;
+ });
  function addReplay(){const row=document.querySelector('.tokyo-footer-row');if(row&&!document.getElementById('tokyo-replay-intro')){const b=document.createElement('button');b.type='button';b.id='tokyo-replay-intro';b.textContent='REPLAY INTRO ↗';b.hidden=reduced.matches;b.addEventListener('click',()=>play(true));row.append(b)}}
  window.addEventListener('DOMContentLoaded',()=>{addReplay()},{once:true});
  // Start immediately, independent of optional Three.js and network calls.
